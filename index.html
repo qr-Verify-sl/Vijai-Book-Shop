@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijai Book Shop - Anuradhapura, Sri Lanka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/x-icon" href="Favicon.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        .sinhala-text {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        
+        .decorative-border {
+            border: 3px solid white;
+            position: relative;
+            padding: 1.5rem;
+        }
+        
+        .decorative-border::before,
+        .decorative-border::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+        }
+        
+        .decorative-border::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .decorative-border::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .pattern-bg {
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,.03) 10px, rgba(255,255,255,.03) 20px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-fadeInDown {
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .animate-scaleIn {
+            animation: scaleIn 0.6s ease-out forwards;
+        }
+        
+        .animate-delay-1 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+        
+        .animate-delay-2 {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+        
+        .animate-delay-3 {
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+        
+        .animate-delay-4 {
+            animation-delay: 0.8s;
+            opacity: 0;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-pulse {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: rgba(37, 211, 102, 0.4);
+            animation: pulse 2s ease-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-['Poppins'] pattern-bg">
+    
+    <!-- Header Section -->
+    <header class="min-h-screen flex flex-col items-center justify-center px-4 py-12">
+        <div class="max-w-4xl w-full text-center">
+            
+            <!-- Logo Image -->
+            <div class="mb-8 animate-fadeInDown">
+                <img src="logo.png" alt="Vijai Book Shop Logo" class="mx-auto w-full max-w-md md:max-w-2xl h-auto">
+            </div>
+            
+            <!-- Business Name -->
+            <h2 class="text-4xl md:text-6xl font-bold tracking-widest mb-6 animate-fadeInUp animate-delay-1">VIJAI BOOK SHOP</h2>
+            
+            <!-- Main Store Address -->
+            <div class="mb-8 animate-fadeInUp animate-delay-2">
+                <p class="text-xl md:text-3xl mb-6">No. 25, Market Site, Anuradhapura,<br>Sri Lanka.</p>
+            </div>
+            
+            <!-- Main Contact Info -->
+            <div class="space-y-4 mb-12 animate-fadeInUp animate-delay-3">
+                <a href="tel:0778365181" class="flex items-center justify-center gap-3 text-xl md:text-2xl hover:text-yellow-400 transition">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                    </svg>
+                    077 836 5181
+                </a>
+                <a href="mailto:vijaibookshop@gmail.com" class="flex items-center justify-center gap-3 text-xl md:text-2xl hover:text-yellow-400 transition break-all">
+                    <svg class="w-8 h-8 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                    </svg>
+                    vijaibookshop@gmail.com
+                </a>
+            </div>
+            
+            <!-- Divider -->
+            <div class="w-32 h-1 bg-yellow-400 mx-auto mb-12 animate-scaleIn animate-delay-4"></div>
+            
+            <!-- Director Section -->
+            <div class="bg-gray-900 bg-opacity-50 backdrop-blur rounded-lg p-8 md:p-12 max-w-2xl mx-auto animate-fadeInUp animate-delay-4">
+                <h3 class="text-3xl md:text-4xl font-bold text-yellow-400 mb-2">Vijai Herath</h3>
+                <p class="text-xl md:text-2xl mb-8 text-gray-300">Director</p>
+                
+                <!-- Director Contact Info -->
+                <div class="space-y-4">
+                    <a href="tel:0714195186" class="block text-2xl md:text-3xl font-semibold text-yellow-300 hover:text-yellow-400 transition">
+                        071 4 195 186
+                    </a>
+                    <a href="tel:+94222870" class="block text-2xl md:text-3xl font-semibold text-yellow-300 hover:text-yellow-400 transition">
+                        +94 2222870
+                    </a>
+                    <a href="mailto:vijai6627@gmail.com" class="block text-xl md:text-2xl text-yellow-300 hover:text-yellow-400 transition break-all">
+                        vijai6627@gmail.com
+                    </a>
+                </div>
+                
+                <!-- Secondary Address -->
+                <div class="mt-8 pt-8 border-t border-gray-700">
+                    <p class="text-lg md:text-xl text-gray-300">741/13, Stage II, Anuradhapura,<br>Sri Lanka.</p>
+                </div>
+            </div>
+            
+        </div>
+    </header>
+    
+    <!-- About Section -->
+    <section class="py-16 px-4 bg-gray-900 bg-opacity-30">
+        <div class="max-w-4xl mx-auto text-center">
+            <h3 class="text-3xl md:text-4xl font-bold mb-6 text-yellow-400">About Us</h3>
+            <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                Welcome to Vijai Book Shop, your trusted source for books in Anuradhapura. 
+                We offer a wide selection of educational materials, stationery, and reading materials 
+                for students and book enthusiasts. Visit us at our location in the Market Site or contact us for inquiries.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Quick Contact Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h3 class="text-3xl md:text-4xl font-bold mb-8 text-center text-yellow-400">Get In Touch</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- Call -->
+                <a href="tel:0778365181" class="bg-gray-900 bg-opacity-50 backdrop-blur p-6 rounded-lg text-center hover:bg-opacity-70 transition transform hover:scale-105">
+                    <svg class="w-12 h-12 mx-auto mb-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                    </svg>
+                    <h4 class="text-xl font-semibold mb-2">Call Us</h4>
+                    <p class="text-gray-300">077 836 5181</p>
+                </a>
+                
+                <!-- Email -->
+                <a href="mailto:vijaibookshop@gmail.com" class="bg-gray-900 bg-opacity-50 backdrop-blur p-6 rounded-lg text-center hover:bg-opacity-70 transition transform hover:scale-105">
+                    <svg class="w-12 h-12 mx-auto mb-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                    </svg>
+                    <h4 class="text-xl font-semibold mb-2">Email Us</h4>
+                    <p class="text-gray-300 text-sm break-all">vijaibookshop@gmail.com</p>
+                </a>
+                
+                <!-- Visit -->
+                <div class="bg-gray-900 bg-opacity-50 backdrop-blur p-6 rounded-lg text-center">
+                    <svg class="w-12 h-12 mx-auto mb-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                    </svg>
+                    <h4 class="text-xl font-semibold mb-2">Visit Us</h4>
+                    <p class="text-gray-300 text-sm">No. 25, Market Site<br>Anuradhapura</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 bg-opacity-80 py-8 px-4 mt-16">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="mb-4">
+                <img src="logo.png" alt="Vijai Book Shop Logo" class="mx-auto w-full max-w-xs h-auto opacity-90">
+            </div>
+            <p class="text-xl font-bold mb-2">VIJAI BOOK SHOP</p>
+            <p class="text-gray-400 text-sm mb-4">Your Trusted Book Shop in Anuradhapura</p>
+            <p class="text-gray-500 text-xs">© 2025 Vijai Book Shop. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/94778365181" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <div class="whatsapp-pulse"></div>
+        <svg viewBox="0 0 32 32" fill="currentColor" class="w-8 h-8">
+            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 7.933-2.127c2.42 1.37 5.173 2.127 8.067 2.127 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.467c-2.482 0-4.908-0.646-7.07-1.87l-0.507-0.292-5.253 1.408 1.408-5.248-0.292-0.508c-1.354-2.347-2.069-5.011-2.069-7.69 0-8.284 6.716-15 15-15s15 6.716 15 15c0 8.284-6.716 15-15 15zM23.305 19.677c-0.421-0.211-2.489-1.228-2.873-1.368-0.385-0.141-0.665-0.211-0.945 0.21s-1.086 1.368-1.331 1.649c-0.245 0.281-0.49 0.316-0.911 0.105s-1.777-0.655-3.386-2.089c-1.251-1.117-2.096-2.496-2.341-2.917s-0.026-0.649 0.185-0.859c0.189-0.189 0.421-0.492 0.632-0.738s0.281-0.421 0.421-0.702c0.141-0.281 0.070-0.527-0.035-0.738s-0.945-2.278-1.296-3.119c-0.341-0.821-0.687-0.71-0.945-0.723-0.245-0.012-0.527-0.015-0.809-0.015s-0.738 0.105-1.123 0.527c-0.385 0.421-1.473 1.438-1.473 3.506s1.508 4.067 1.718 4.349c0.211 0.281 2.965 4.521 7.18 6.341 1.003 0.433 1.786 0.692 2.396 0.885 1.008 0.319 1.926 0.274 2.652 0.166 0.809-0.121 2.489-1.018 2.839-2.001s0.351-1.825 0.245-2.001c-0.105-0.175-0.385-0.281-0.809-0.492z"/>
+        </svg>
+    </a>
+    
+</body>
+</html>
